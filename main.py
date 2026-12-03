@@ -67,6 +67,11 @@ def main() -> int:
     if written != text:
         print("entry.txt does not match the chosen text", file=sys.stderr)
         return 1
+    # Also confirm the byte length and the absence of a trailing newline in
+    # the file on disk, not only in the in-memory text.
+    if len(written.encode("utf-8")) != len(text.encode("utf-8")) or written.endswith("\n"):
+        print("entry.txt byte check failed", file=sys.stderr)
+        return 1
     return 0
 
 
