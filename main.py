@@ -72,6 +72,10 @@ def main() -> int:
     if len(written.encode("utf-8")) != len(text.encode("utf-8")) or written.endswith("\n"):
         print("entry.txt byte check failed", file=sys.stderr)
         return 1
+    # Validate the on-disk content against the gate as well.
+    if validate(written) is not None:
+        print("read-back gate check failed", file=sys.stderr)
+        return 1
     return 0
 
 
